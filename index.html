@@ -51,6 +51,29 @@
   .copied{font-size:13.5px;color:var(--accent);opacity:0;transition:opacity .2s}
   .copied.show{opacity:1}
   .stack{margin-top:30px;font-size:13.5px;color:var(--faint);letter-spacing:.04em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--soft);
+    border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;
+    transition:transform .15s ease,border-color .15s ease,color .15s ease}
+  .chip:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+  .chip img{width:16px;height:16px}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:8px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{display:inline-flex;align-items:center;gap:9px;font-family:Georgia,serif;font-size:17px;color:var(--soft);white-space:nowrap}
+  .marquee img{width:19px;height:19px;opacity:.85}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+  .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.tools{grid-template-columns:1fr 1fr}}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .15s ease,transform .15s ease}
+  .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .tool h3{font-family:Georgia,serif;font-weight:normal;font-size:17px;margin-bottom:12px}
+  .tool ul{list-style:none}
+  .tool li{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:14.5px;padding:4px 0}
+  .tool li img{width:17px;height:17px}
+  .tool li .noicon{width:17px;text-align:center;color:var(--accent);font-weight:700}
 
   /* demo panel */
   .demo{
@@ -202,7 +225,7 @@
     <nav>
       <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#hire">Hire me</a>
     </nav>
-    <span class="available"><span class="dot"></span>Available · Nigeria</span>
+    <span class="available"><span class="dot"></span>Available for remote work</span>
   </div>
 </header>
 
@@ -218,7 +241,19 @@
       <button class="btn line" id="copyEmail" type="button">Copy email</button>
       <span class="copied" id="copiedMsg">Copied ✓</span>
     </div>
-    <p class="stack">n8n &nbsp;·&nbsp; Make &nbsp;·&nbsp; Zapier &nbsp;·&nbsp; Python &nbsp;·&nbsp; Webhooks &amp; REST APIs &nbsp;·&nbsp; AI APIs</p>
+    <div class="chips" aria-label="Tools I use">
+      <span class="chip"><img src="https://cdn.simpleicons.org/n8n" alt="" onerror="this.remove()">n8n</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/make" alt="" onerror="this.remove()">Make</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/zapier" alt="" onerror="this.remove()">Zapier</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.remove()">Python</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/github" alt="" onerror="this.remove()">GitHub</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/telegram" alt="" onerror="this.remove()">Telegram</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/slack" alt="" onerror="this.remove()">Slack</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/googlesheets" alt="" onerror="this.remove()">Sheets</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/gmail" alt="" onerror="this.remove()">Gmail</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/whatsapp" alt="" onerror="this.remove()">WhatsApp</span>
+      <span class="chip">+ webhooks, REST &amp; AI APIs</span>
+    </div>
 
     <div class="demo" aria-label="Interactive workflow demonstration">
       <div class="demo-top">
@@ -240,8 +275,10 @@
     <div class="stat"><div class="n" data-count="18">0</div><div class="l">documented builds on GitHub</div></div>
     <div class="stat"><div class="n" data-count="91">0</div><div class="l">tests across the three flagship builds</div></div>
     <div class="stat"><div class="n" data-count="1">0</div><div class="l">real client — Kindle Associates law firm</div></div>
-    <div class="stat"><div class="n" data-count="4">0</div><div class="l">platforms: n8n, Make, Zapier, Python</div></div>
+    <div class="stat"><div class="n"><span data-count="4">0</span>+</div><div class="l">platforms: Zapier, Make, n8n, Python &amp; more</div></div>
   </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
   <section class="reveal">
     <div class="sec-head"><span class="no">01</span><h2>Where the time actually goes</h2></div>
@@ -311,8 +348,43 @@
     </div>
   </section>
 
+  <section class="reveal">
+    <div class="sec-head"><span class="no">05</span><h2>Tools I use</h2></div>
+    <p class="sec-sub">Zapier, Make, n8n, Python — and everything around them that a real workflow needs.</p>
+    <div class="tools">
+      <div class="tool"><h3>Automation</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/zapier" alt="" onerror="this.remove()">Zapier</li>
+        <li><img src="https://cdn.simpleicons.org/make" alt="" onerror="this.remove()">Make</li>
+        <li><img src="https://cdn.simpleicons.org/n8n" alt="" onerror="this.remove()">n8n</li>
+        <li><span class="noicon">⇄</span>Webhooks &amp; REST APIs</li>
+        <li><img src="https://cdn.simpleicons.org/telegram" alt="" onerror="this.remove()">Telegram Bot API</li>
+      </ul></div>
+      <div class="tool"><h3>Code &amp; testing</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.remove()">Python</li>
+        <li><img src="https://cdn.simpleicons.org/pytest" alt="" onerror="this.remove()">pytest</li>
+        <li><img src="https://cdn.simpleicons.org/githubactions" alt="" onerror="this.remove()">GitHub Actions CI</li>
+        <li><img src="https://cdn.simpleicons.org/github" alt="" onerror="this.remove()">GitHub</li>
+        <li><span class="noicon">{ }</span>JSON</li>
+      </ul></div>
+      <div class="tool"><h3>AI</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/openai" alt="" onerror="this.remove()">OpenAI</li>
+        <li><img src="https://cdn.simpleicons.org/googlegemini" alt="" onerror="this.remove()">Gemini</li>
+        <li><img src="https://cdn.simpleicons.org/cloudflare" alt="" onerror="this.remove()">Cloudflare Workers AI</li>
+        <li><span class="noicon">✓</span>Human-review gates</li>
+      </ul></div>
+      <div class="tool"><h3>Business apps</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/googlesheets" alt="" onerror="this.remove()">Google Sheets</li>
+        <li><img src="https://cdn.simpleicons.org/gmail" alt="" onerror="this.remove()">Gmail</li>
+        <li><img src="https://cdn.simpleicons.org/slack" alt="" onerror="this.remove()">Slack</li>
+        <li><img src="https://cdn.simpleicons.org/whatsapp" alt="" onerror="this.remove()">WhatsApp</li>
+        <li><img src="https://cdn.simpleicons.org/shopify" alt="" onerror="this.remove()">Shopify</li>
+        <li><span class="noicon">▦</span>Tally forms</li>
+      </ul></div>
+    </div>
+  </section>
+
   <section id="hire" class="reveal">
-    <div class="sec-head"><span class="no">05</span><h2>Hire me</h2></div>
+    <div class="sec-head"><span class="no">06</span><h2>Hire me</h2></div>
     <div class="hire">
       <a class="hire-card" href="https://github.com/v3tigo"><div class="name">GitHub</div><p class="what">Every build, with tests, docs and stated limits.</p><p class="go">@v3tigo →</p></a>
       <a class="hire-card" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf"><div class="name">Upwork</div><p class="what">Freelance automation work, scoped and priced clearly.</p><p class="go">Daniel K. · $25/hr →</p></a>
@@ -321,7 +393,7 @@
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><span class="no">06</span><h2>Questions</h2></div>
+    <div class="sec-head"><span class="no">07</span><h2>Questions</h2></div>
     <details><summary>Are these production systems?</summary><p>Apart from the Kindle Associates client work, no — they're documented working prototypes tested on sample data. I'd rather show you honest limits than oversell. Each repo says exactly what was run.</p></details>
     <details><summary>What do you build with?</summary><p>n8n, Make and Zapier for workflow automation; Python for anything needing real logic, testing or document processing; webhooks and REST APIs to connect systems; AI APIs where classification or drafting genuinely helps — always with a human approving the output.</p></details>
     <details><summary>Why does a medical student build automations?</summary><p>Final-year MBBS, and clinics run on the same intake, triage and follow-up handoffs as any other business. The clinical background is my edge for healthcare operations: I know where automation helps and where it must stop.</p></details>
@@ -329,8 +401,9 @@
   </section>
 
   <section id="about" class="reveal">
-    <div class="sec-head"><span class="no">07</span><h2>About</h2></div>
-    <p class="about">I'm a <strong>final-year MBBS student</strong> in Nigeria on a Renaissance (formerly Shell) scholarship, with a distinction in Paediatrics. One year building AI automations, including real client work for <strong>Kindle Associates</strong> law firm. AI assistance is disclosed in every project, secrets are never committed, and “prototype” always means exactly that.</p>
+    <div class="sec-head"><span class="no">08</span><h2>About</h2></div>
+    <p class="about">I'm a <strong>final-year MBBS student</strong> with a distinction in Paediatrics, and one year building AI automations — including real client work for <strong>Kindle Associates</strong> law firm.</p>
+    <p class="about" style="margin-top:16px">On the health side, my heart is in <strong>public health</strong>: community-medicine outreach and volunteering, health research (including a 196-response occupational-health study), and <strong>sickle-cell advocacy</strong>. It's the same instinct in both worlds — find where people fall through the cracks of a system, and fix the system.</p>
   </section>
 
   <div class="final reveal">
@@ -357,6 +430,19 @@
 <script>
 (function(){
   "use strict";
+
+  /* tools marquee */
+  var tools=[['zapier','Zapier'],['make','Make'],['n8n','n8n'],['python','Python'],['github','GitHub'],
+    ['telegram','Telegram'],['slack','Slack'],['googlesheets','Google Sheets'],['gmail','Gmail'],
+    ['whatsapp','WhatsApp'],['shopify','Shopify'],['googlegemini','Gemini'],['cloudflare','Cloudflare'],
+    ['githubactions','GitHub Actions'],['pytest','pytest']];
+  var track=document.getElementById('marqueeTrack');
+  if(track){
+    var html=tools.map(function(t){
+      return '<span><img src="https://cdn.simpleicons.org/'+t[0]+'" alt="" onerror="this.remove()">'+t[1]+'</span>';
+    }).join('');
+    track.innerHTML=html+html;
+  }
 
   /* copy email */
   var copyBtn=document.getElementById('copyEmail'), copied=document.getElementById('copiedMsg');
