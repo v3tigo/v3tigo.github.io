@@ -17,192 +17,333 @@
     background:var(--paper);color:var(--ink);line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  /* header */
   header{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:26px 0;border-bottom:1px solid var(--line);
-    font-size:13.5px;color:var(--soft);
+    position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
   }
-  header .mark{font-weight:700;color:var(--ink);letter-spacing:.02em}
-  .available{display:flex;align-items:center;gap:8px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-  .hero{padding:72px 0 56px;max-width:680px}
-  .eyebrow{
-    font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--accent);margin-bottom:22px;
-  }
-  h1{
-    font-family:Georgia,"Times New Roman",serif;font-weight:normal;
-    font-size:clamp(42px,7vw,64px);line-height:1.05;letter-spacing:-.01em;
-  }
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;font-size:13.5px;color:var(--soft)}
+  .mark{font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+  nav{display:flex;gap:22px}
+  nav a{color:var(--soft);text-decoration:none}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:720px){nav{display:none}}
+  .available{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,83,45,.35)}70%{box-shadow:0 0 0 7px rgba(20,83,45,0)}100%{box-shadow:0 0 0 0 rgba(20,83,45,0)}}
+
+  /* hero */
+  .hero{padding:68px 0 52px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(42px,7vw,66px);line-height:1.05;letter-spacing:-.01em;max-width:720px}
   h1 em{font-style:italic;color:var(--accent)}
-  .lede{margin-top:26px;font-size:18.5px;color:var(--soft);max-width:580px;line-height:1.65}
+  .lede{margin-top:26px;font-size:18.5px;color:var(--soft);max-width:600px;line-height:1.65}
   .lede strong{color:var(--ink);font-weight:600}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .btn{
-    display:inline-block;text-decoration:none;font-size:15px;font-weight:600;
-    padding:13px 26px;border-radius:999px;transition:background .15s ease,color .15s ease,border-color .15s ease;
-  }
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+  .btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:600;padding:13px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;background:none;font-family:inherit;transition:background .15s ease,color .15s ease,border-color .15s ease}
   .btn.solid{background:var(--accent);color:#fff}
   .btn.solid:hover{background:#0d3d20}
-  .btn.line{border:1px solid #c9c2b2;color:var(--ink)}
+  .btn.line{border-color:#c9c2b2;color:var(--ink)}
   .btn.line:hover{border-color:var(--ink)}
+  .copied{font-size:13.5px;color:var(--accent);opacity:0;transition:opacity .2s}
+  .copied.show{opacity:1}
   .stack{margin-top:30px;font-size:13.5px;color:var(--faint);letter-spacing:.04em}
-  section{padding:44px 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+
+  /* demo panel */
+  .demo{
+    margin-top:52px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:26px;box-shadow:0 18px 40px rgba(60,50,30,.06);
+  }
+  .demo-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}
+  .demo-title{font-family:Georgia,serif;font-size:19px}
+  .demo-title span{color:var(--faint);font-size:13.5px;font-family:-apple-system,sans-serif}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{
+    font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--soft);transition:all .15s ease;
+  }
+  .tab:hover{border-color:var(--accent);color:var(--accent)}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+  @media(max-width:560px){.metrics{grid-template-columns:1fr}}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+  .metric .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .metric .v{font-family:Georgia,serif;font-size:28px;margin-top:4px}
+  .metric .s{font-size:12.5px;color:var(--faint)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .node{
+    font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper);color:var(--soft);
+    transition:all .35s ease;
+  }
+  .node.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .arr{color:var(--faint)}
+  .demo-note{margin-top:18px;font-size:13px;color:var(--faint)}
+  .run{margin-top:16px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 0 44px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border-top:2px solid var(--ink);padding-top:14px}
+  .stat .n{font-family:Georgia,serif;font-size:34px;line-height:1}
+  .stat .l{color:var(--soft);font-size:13.5px;margin-top:6px}
+
+  /* sections */
+  section{padding:52px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
   .sec-head .no{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:16px}
-  h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:28px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(27px,4vw,34px);line-height:1.2}
+  .sec-sub{color:var(--soft);max-width:600px;margin-bottom:30px;font-size:16px}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
+
+  /* problem grid */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid3{grid-template-columns:1fr}}
+  .prob{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .15s ease,transform .15s ease}
+  .prob:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .prob .k{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+  .prob h3{font-family:Georgia,serif;font-weight:normal;font-size:19px;margin:10px 0 8px;line-height:1.35}
+  .prob p{color:var(--soft);font-size:14.5px}
+
+  /* flip cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .flip{perspective:1200px;min-height:230px;cursor:pointer;background:none;border:none;text-align:left;font-family:inherit;padding:0}
+  .flip-inner{position:relative;width:100%;height:100%;min-height:230px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card);
+    display:flex;flex-direction:column;
+  }
+  .face.back{transform:rotateY(180deg);background:var(--accent);color:#eef4ee;border-color:var(--accent)}
+  .face .k{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .face.back .k{color:#bcd6c2}
+  .face h3{font-family:Georgia,serif;font-weight:normal;font-size:23px;margin:12px 0 10px;line-height:1.3}
+  .face p{color:var(--soft);font-size:15px}
+  .face .hint{margin-top:auto;padding-top:16px;font-size:13px;font-weight:600;color:var(--accent)}
+  .face.back ol{margin:6px 0 0 18px;font-size:15px;line-height:1.9}
+  .face.back .hint{color:#bcd6c2}
+
+  /* work */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .work{border-bottom:1px solid var(--line)}
+  .work:first-of-type{border-top:1px solid var(--line)}
+  .work-head{
+    width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;
+    background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;
+    padding:20px 4px;color:var(--ink);
+  }
+  .work .idx{font-family:Georgia,serif;font-style:italic;color:var(--faint)}
+  .work .title{font-family:Georgia,serif;font-size:21px;line-height:1.3}
+  .work-head:hover .title{color:var(--accent)}
+  .work .desc{color:var(--soft);font-size:14.5px;margin-top:3px;max-width:540px}
+  .tag{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;white-space:nowrap}
+  @media(max-width:560px){.work-head{grid-template-columns:32px 1fr}.tag{display:none}}
+  .work-body{display:none;padding:2px 4px 24px 62px;max-width:680px}
+  @media(max-width:560px){.work-body{padding-left:50px}}
+  .work.open .work-body{display:block}
+  .work-body p{color:var(--soft);font-size:15px;margin-bottom:12px}
+  .work-body .meta{font-size:13.5px;color:var(--faint);margin-bottom:14px}
+  .work-body a{color:var(--accent);font-weight:700;text-decoration:none;font-size:14.5px}
+  .work-body a:hover{text-decoration:underline;text-underline-offset:3px}
+  .chev{color:var(--faint);font-size:13px;margin-left:10px}
+
+  /* hire */
   .hire{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:640px){.hire{grid-template-columns:1fr}}
-  a.hire-card{
-    display:block;text-decoration:none;color:var(--ink);
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:22px;transition:border-color .15s ease,transform .15s ease;
-  }
+  a.hire-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .15s ease,transform .15s ease}
   a.hire-card:hover{border-color:var(--accent);transform:translateY(-2px)}
   .hire-card .name{font-family:Georgia,serif;font-size:20px}
   .hire-card .what{color:var(--soft);font-size:14px;margin-top:6px;line-height:1.55}
   .hire-card .go{color:var(--accent);font-size:13.5px;font-weight:700;margin-top:14px}
-  a.work{
-    display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;
-    text-decoration:none;color:var(--ink);padding:20px 4px;
-    border-bottom:1px solid var(--line);
-  }
-  a.work:first-of-type{border-top:1px solid var(--line)}
-  a.work .idx{font-family:Georgia,serif;font-style:italic;color:var(--faint)}
-  a.work .title{font-family:Georgia,serif;font-size:21px;line-height:1.3}
-  a.work:hover .title{color:var(--accent)}
-  a.work .desc{color:var(--soft);font-size:14.5px;margin-top:3px;max-width:520px}
-  a.work .tag{
-    font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--accent);
-    background:var(--accent-soft);padding:4px 10px;border-radius:999px;white-space:nowrap;
-  }
-  @media(max-width:560px){a.work{grid-template-columns:32px 1fr}a.work .tag{display:none}}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
-  @media(max-width:640px){.cols{grid-template-columns:1fr}}
-  a.mini{
-    display:flex;justify-content:space-between;gap:14px;align-items:baseline;
-    text-decoration:none;color:var(--ink);padding:12px 2px;border-bottom:1px solid var(--line);
-    font-size:15.5px;
-  }
-  a.mini:hover{color:var(--accent)}
-  a.mini span:last-child{color:var(--faint);font-size:14px}
-  .about{max-width:620px;color:var(--soft);font-size:16.5px;line-height:1.7}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{padding:22px 18px;border-right:1px solid var(--line);cursor:pointer;background:none;border-top:none;border-bottom:none;border-left:none;text-align:left;font-family:inherit;transition:background .15s ease}
+  .step:last-child{border-right:none}
+  @media(max-width:760px){.step{border-right:none;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:none}}
+  .step .n{font-family:Georgia,serif;font-style:italic;color:var(--faint);font-size:15px}
+  .step h3{font-family:Georgia,serif;font-weight:normal;font-size:17.5px;margin:8px 0 6px;color:var(--ink)}
+  .step p{color:var(--soft);font-size:13.5px;line-height:1.55}
+  .step.active{background:var(--accent-soft)}
+  .step.active .n{color:var(--accent)}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:18px 4px}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-family:Georgia,serif;font-size:18px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--accent);font-family:-apple-system,sans-serif}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--soft);font-size:15px;margin-top:10px;max-width:640px}
+
+  .about{max-width:640px;color:var(--soft);font-size:16.5px;line-height:1.75}
   .about strong{color:var(--ink);font-weight:600}
-  footer{
-    border-top:1px solid var(--line);padding:34px 0 52px;
-    display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;
-    color:var(--faint);font-size:13.5px;
-  }
+  .final{text-align:left;padding:64px 0}
+  .final h2{font-size:clamp(30px,5vw,42px);max-width:620px}
+  footer{border-top:1px solid var(--line);padding:34px 0 52px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--faint);font-size:13.5px}
   footer a{color:var(--soft);text-decoration:none}
   footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
+<header>
+  <div class="wrap bar">
     <span class="mark">Daniel Kienabere-Kalada</span>
-    <span class="available"><span class="dot"></span>Available for remote work · Nigeria</span>
-  </header>
+    <nav>
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#hire">Hire me</a>
+    </nav>
+    <span class="available"><span class="dot"></span>Available · Nigeria</span>
+  </div>
+</header>
+
+<div class="wrap">
 
   <div class="hero">
     <p class="eyebrow">AI Automation Builder</p>
     <h1>I automate the admin work that <em>slows teams down.</em></h1>
     <p class="lede">Intake, triage, documents and follow-up — built with <strong>n8n, Make, Zapier and Python</strong>, tested properly, and documented honestly. Including client work for <strong>Kindle Associates</strong> law firm.</p>
     <div class="cta">
-      <a class="btn solid" href="https://github.com/v3tigo/ai-automation-portfolio">View my work</a>
+      <a class="btn solid" href="#work">View my work</a>
       <a class="btn line" href="mailto:danielvicky952@gmail.com">Email me</a>
+      <button class="btn line" id="copyEmail" type="button">Copy email</button>
+      <span class="copied" id="copiedMsg">Copied ✓</span>
     </div>
     <p class="stack">n8n &nbsp;·&nbsp; Make &nbsp;·&nbsp; Zapier &nbsp;·&nbsp; Python &nbsp;·&nbsp; Webhooks &amp; REST APIs &nbsp;·&nbsp; AI APIs</p>
+
+    <div class="demo" aria-label="Interactive workflow demonstration">
+      <div class="demo-top">
+        <div class="demo-title">How an automation runs <span>· sample data, try it</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-demo="intake" type="button">Client intake</button>
+          <button class="tab" data-demo="booking" type="button">Booking</button>
+          <button class="tab" data-demo="invoice" type="button">Invoices</button>
+        </div>
+      </div>
+      <div class="metrics" id="demoMetrics"></div>
+      <div class="flow" id="demoFlow"></div>
+      <button class="btn solid run" id="runDemo" type="button">Run it →</button>
+      <p class="demo-note" id="demoNote"></p>
+    </div>
   </div>
 
-  <section>
-    <div class="sec-head"><span class="no">01</span><h2>Hire me</h2></div>
+  <div class="stats reveal">
+    <div class="stat"><div class="n" data-count="18">0</div><div class="l">documented builds on GitHub</div></div>
+    <div class="stat"><div class="n" data-count="91">0</div><div class="l">tests across the three flagship builds</div></div>
+    <div class="stat"><div class="n" data-count="1">0</div><div class="l">real client — Kindle Associates law firm</div></div>
+    <div class="stat"><div class="n" data-count="4">0</div><div class="l">platforms: n8n, Make, Zapier, Python</div></div>
+  </div>
+
+  <section class="reveal">
+    <div class="sec-head"><span class="no">01</span><h2>Where the time actually goes</h2></div>
+    <p class="sec-sub">Most small teams don't have a software problem. They have a handoff problem — the same information typed, chased and re-checked by hand, every day.</p>
+    <div class="grid3">
+      <div class="prob"><div class="k">01 / Enquiries</div><h3>Enquiries wait too long</h3><p>A form lands in an inbox and sits there until someone notices. The client has already messaged your competitor.</p></div>
+      <div class="prob"><div class="k">02 / Repetition</div><h3>The same typing, daily</h3><p>Names, numbers and details copied between forms, sheets and emails — slow, and where the errors creep in.</p></div>
+      <div class="prob"><div class="k">03 / Documents</div><h3>Paperwork eats hours</h3><p>Invoices and PDFs read by eye, totals checked by calculator, results typed into a spreadsheet.</p></div>
+      <div class="prob"><div class="k">04 / Follow-up</div><h3>Follow-up slips</h3><p>Leads, bookings and payments need chasing on a schedule. Human memory is not a schedule.</p></div>
+      <div class="prob"><div class="k">05 / Visibility</div><h3>Nobody sees the whole picture</h3><p>Work is scattered across inboxes and chats, so nobody can tell what needs attention today.</p></div>
+      <div class="prob"><div class="k">06 / The fix</div><h3>Connect the handoffs</h3><p>Map how work flows, automate the repetitive steps, and keep a human approving anything that matters.</p></div>
+    </div>
+  </section>
+
+  <section id="services" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2>What I build</h2></div>
+    <p class="sec-sub">Four kinds of workflow, one rule: the machine does the repetitive part, a person approves the judgement calls. Tap a card to see how each one is built.</p>
+    <div class="grid2">
+      <button class="flip" type="button" aria-label="Intake and triage, flip for steps">
+        <span class="flip-inner">
+          <span class="face"><span class="k">Intake</span><h3>Intake &amp; Triage</h3><p>Forms and enquiries captured, classified, logged and alerted to the right person in seconds — not whenever someone checks the inbox.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face back"><span class="k">Intake workflow</span><ol><li>Map the enquiry types</li><li>Build the form → log → alert flow</li><li>Add classification &amp; priority flags</li><li>Test, document, hand over</li></ol><span class="hint">Tap to flip back</span></span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-label="Booking and follow-up, flip for steps">
+        <span class="flip-inner">
+          <span class="face"><span class="k">Booking</span><h3>Booking &amp; Follow-up</h3><p>Appointments booked over chat, reminders sent on time, no-shows flagged early, leads chased on a cadence.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face back"><span class="k">Booking workflow</span><ol><li>Model availability &amp; rules</li><li>Build the conversation flow</li><li>Add reminders &amp; risk scoring</li><li>Test edge cases, hand over</li></ol><span class="hint">Tap to flip back</span></span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-label="Document processing, flip for steps">
+        <span class="flip-inner">
+          <span class="face"><span class="k">Documents</span><h3>Document Processing</h3><p>Invoices and PDFs read automatically, totals reconciled, duplicates and high-value items flagged for review.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face back"><span class="k">Document workflow</span><ol><li>Audit the document formats</li><li>Extract fields with checks</li><li>Reconcile maths, flag anomalies</li><li>Export clean, hand over</li></ol><span class="hint">Tap to flip back</span></span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-label="Operations automation, flip for steps">
+        <span class="flip-inner">
+          <span class="face"><span class="k">Operations</span><h3>Ops Automation</h3><p>Lead scoring, order risk, inbox triage and reporting — the background work that keeps an operation honest.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face back"><span class="k">Ops workflow</span><ol><li>Find the repetitive chore</li><li>Write rules a human can read</li><li>Add guardrails &amp; alerts</li><li>Monitor, document, hand over</li></ol><span class="hint">Tap to flip back</span></span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2>Selected work</h2></div>
+    <p class="sec-sub">Real client work first, then the strongest prototypes. Every repo states what was actually run, its tests, and its limits. Tap a project to open it up.</p>
+    <div class="filters">
+      <button class="tab active" data-filter="all" type="button">All</button>
+      <button class="tab" data-filter="business" type="button">Business</button>
+      <button class="tab" data-filter="health" type="button">Healthcare</button>
+      <button class="tab" data-filter="tools" type="button">Tools</button>
+    </div>
+    <div id="workList"></div>
+  </section>
+
+  <section id="process" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2>How I work</h2></div>
+    <p class="sec-sub">Problem → design → build → test → document the limits. No black boxes, no overselling.</p>
+    <div class="steps" id="steps">
+      <button class="step active" type="button"><div class="n">01</div><h3>Understand</h3><p>Map the process, the handoffs and where time actually leaks.</p></button>
+      <button class="step" type="button"><div class="n">02</div><h3>Design</h3><p>Decide what the machine does and where a human must approve.</p></button>
+      <button class="step" type="button"><div class="n">03</div><h3>Build</h3><p>Build it in n8n, Make, Zapier or Python — whichever fits.</p></button>
+      <button class="step" type="button"><div class="n">04</div><h3>Test</h3><p>Run it on sample data, write tests, check the failure cases.</p></button>
+      <button class="step" type="button"><div class="n">05</div><h3>Hand over</h3><p>Document how it works and what it can't do. Then it's yours.</p></button>
+    </div>
+  </section>
+
+  <section id="hire" class="reveal">
+    <div class="sec-head"><span class="no">05</span><h2>Hire me</h2></div>
     <div class="hire">
-      <a class="hire-card" href="https://github.com/v3tigo">
-        <div class="name">GitHub</div>
-        <p class="what">Every build, with tests, docs and stated limits.</p>
-        <p class="go">@v3tigo →</p>
-      </a>
-      <a class="hire-card" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf">
-        <div class="name">Upwork</div>
-        <p class="what">Freelance automation work, scoped and priced clearly.</p>
-        <p class="go">Daniel K. · $25/hr →</p>
-      </a>
-      <a class="hire-card" href="https://www.fiverr.com/v3tigo">
-        <div class="name">Fiverr</div>
-        <p class="what">Fixed-scope gigs: intake, triage, invoice extraction.</p>
-        <p class="go">@v3tigo →</p>
-      </a>
+      <a class="hire-card" href="https://github.com/v3tigo"><div class="name">GitHub</div><p class="what">Every build, with tests, docs and stated limits.</p><p class="go">@v3tigo →</p></a>
+      <a class="hire-card" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf"><div class="name">Upwork</div><p class="what">Freelance automation work, scoped and priced clearly.</p><p class="go">Daniel K. · $25/hr →</p></a>
+      <a class="hire-card" href="https://www.fiverr.com/v3tigo"><div class="name">Fiverr</div><p class="what">Fixed-scope gigs: intake, triage, invoice extraction.</p><p class="go">@v3tigo →</p></a>
     </div>
   </section>
 
-  <section>
-    <div class="sec-head"><span class="no">02</span><h2>Selected work</h2></div>
-    <a class="work" href="https://github.com/v3tigo/ai-automation-portfolio/blob/main/law-firm-intake/README.md">
-      <span class="idx">i.</span>
-      <span><span class="title">Law-Firm Client Intake</span><p class="desc">Enquiry form to structured log to instant staff alert, so prospective clients don't wait.</p></span>
-      <span class="tag">Client work</span>
-    </a>
-    <a class="work" href="https://github.com/v3tigo/whatsapp-booking-agent">
-      <span class="idx">ii.</span>
-      <span><span class="title">WhatsApp Booking Agent</span><p class="desc">Appointment booking with availability checks, reminders and no-show risk scoring.</p></span>
-      <span class="tag">Python · n8n</span>
-    </a>
-    <a class="work" href="https://github.com/v3tigo/ai-revenue-ops-autopilot">
-      <span class="idx">iii.</span>
-      <span><span class="title">AI Revenue Ops Autopilot</span><p class="desc">Lead intake, explainable scoring, follow-up cadence and payment chasing.</p></span>
-      <span class="tag">Python · n8n</span>
-    </a>
-    <a class="work" href="https://github.com/v3tigo/ecommerce-ops-autopilot">
-      <span class="idx">iv.</span>
-      <span><span class="title">E-commerce Ops Autopilot</span><p class="desc">Order risk scoring, fulfilment exceptions, returns and abandoned-checkout recovery.</p></span>
-      <span class="tag">Python · n8n</span>
-    </a>
-    <a class="work" href="https://github.com/v3tigo/pdf-invoice-processor">
-      <span class="idx">v.</span>
-      <span><span class="title">PDF Invoice Processor</span><p class="desc">Extracts invoice fields, reconciles totals, flags duplicates and high-value approvals.</p></span>
-      <span class="tag">Python</span>
-    </a>
-    <a class="work" href="https://github.com/v3tigo/n8n-workflows">
-      <span class="idx">vi.</span>
-      <span><span class="title">n8n Workflow Collection</span><p class="desc">Error alerts, support triage, receipt capture and other importable workflows.</p></span>
-      <span class="tag">n8n</span>
-    </a>
+  <section class="reveal">
+    <div class="sec-head"><span class="no">06</span><h2>Questions</h2></div>
+    <details><summary>Are these production systems?</summary><p>Apart from the Kindle Associates client work, no — they're documented working prototypes tested on sample data. I'd rather show you honest limits than oversell. Each repo says exactly what was run.</p></details>
+    <details><summary>What do you build with?</summary><p>n8n, Make and Zapier for workflow automation; Python for anything needing real logic, testing or document processing; webhooks and REST APIs to connect systems; AI APIs where classification or drafting genuinely helps — always with a human approving the output.</p></details>
+    <details><summary>Why does a medical student build automations?</summary><p>Final-year MBBS, and clinics run on the same intake, triage and follow-up handoffs as any other business. The clinical background is my edge for healthcare operations: I know where automation helps and where it must stop.</p></details>
+    <details><summary>How do we start?</summary><p>Email me the process that's eating your time. I'll reply with whether automation actually fits, what I'd build, and a clear scope — or tell you plainly if it doesn't.</p></details>
   </section>
 
-  <section>
-    <div class="sec-head"><span class="no">03</span><h2>Healthcare builds</h2></div>
-    <div class="cols">
-      <a class="mini" href="https://github.com/v3tigo/clinic-patient-intake-ai">Clinic Patient Intake AI <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/clinic-enquiry-call-handler">Clinic Enquiry Handler <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/clinical-soap-notes-ai">Clinical SOAP Notes AI <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/prior-auth-appeal-ai">Prior-Auth Appeal AI <span>→</span></a>
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="no">07</span><h2>About</h2></div>
+    <p class="about">I'm a <strong>final-year MBBS student</strong> in Nigeria on a Renaissance (formerly Shell) scholarship, with a distinction in Paediatrics. One year building AI automations, including real client work for <strong>Kindle Associates</strong> law firm. AI assistance is disclosed in every project, secrets are never committed, and “prototype” always means exactly that.</p>
+  </section>
+
+  <div class="final reveal">
+    <p class="eyebrow">Start with the way work happens</p>
+    <h2 class="serif">Have a process that's eating your team's time?</h2>
+    <div class="cta">
+      <a class="btn solid" href="mailto:danielvicky952@gmail.com">Email me about it</a>
+      <a class="btn line" href="https://github.com/v3tigo">See the builds first</a>
     </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="no">04</span><h2>More builds</h2></div>
-    <div class="cols">
-      <a class="mini" href="https://github.com/v3tigo/rag-eval-pipeline">RAG Eval Pipeline <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/inbox-triage-agent">Inbox Triage Agent <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/lead-enrichment-pipeline">Lead Enrichment Pipeline <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/crm-lead-followup">CRM Lead Follow-up <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/data-cleaning-etl-ai">Data Cleaning ETL AI <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/voice-receptionist">Voice Receptionist <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/ai-automation-starter">AI Automation Starter <span>→</span></a>
-      <a class="mini" href="https://github.com/v3tigo/ai-automation-portfolio">Full Portfolio Index <span>→</span></a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="no">05</span><h2>About</h2></div>
-    <p class="about">I'm a <strong>final-year MBBS student</strong> in Nigeria on a Renaissance (formerly Shell) scholarship, with a distinction in Paediatrics. The clinical background is my edge for healthcare operations — I know where automation helps and where a human must decide. Apart from the Kindle Associates client work, my builds are <strong>documented prototypes tested on sample data</strong>, and each repo says plainly what was run and what its limits are.</p>
-  </section>
+  </div>
 
   <footer>
-    <span>© Daniel Kienabere-Kalada · Nigeria</span>
+    <span>© Daniel Kienabere-Kalada · Nigeria · Remote, anywhere</span>
     <span>
       <a href="https://github.com/v3tigo">GitHub</a> &nbsp;·&nbsp;
       <a href="https://www.upwork.com/freelancers/~0135791f376e36ffbf">Upwork</a> &nbsp;·&nbsp;
@@ -212,5 +353,222 @@
   </footer>
 
 </div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* copy email */
+  var copyBtn=document.getElementById('copyEmail'), copied=document.getElementById('copiedMsg');
+  copyBtn.addEventListener('click',function(){
+    var done=function(){copied.classList.add('show');setTimeout(function(){copied.classList.remove('show')},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText('danielvicky952@gmail.com').then(done).catch(done);
+    }else{done();}
+  });
+
+  /* demo panel */
+  var demos={
+    intake:{
+      metrics:[["Enquiries today","14","sample"],["Avg. first alert","8 sec","sample"],["Waiting unread","0","sample"]],
+      flow:["Enquiry form","Classify","Log to sheet","Alert staff","Human replies"],
+      note:"The Kindle Associates pattern: an enquiry is logged and the right person is alerted in seconds. A human still writes the reply."
+    },
+    booking:{
+      metrics:[["Bookings today","9","sample"],["Reminders sent","9","sample"],["No-show risk flagged","1","sample"]],
+      flow:["Chat message","Check availability","Confirm slot","Reminder","Flag risk"],
+      note:"The WhatsApp booking pattern: conversation, availability engine and reminders, with risky bookings surfaced early."
+    },
+    invoice:{
+      metrics:[["Invoices read","23","sample"],["Totals reconciled","22","sample"],["Flagged for review","1","sample"]],
+      flow:["PDF arrives","Extract fields","Reconcile totals","Flag anomalies","Clean CSV out"],
+      note:"The invoice pattern: fields extracted and maths checked automatically; anything odd stops for a human to look at."
+    }
+  };
+  var current='intake', timer=null;
+  var metricsEl=document.getElementById('demoMetrics'),
+      flowEl=document.getElementById('demoFlow'),
+      noteEl=document.getElementById('demoNote');
+  function renderDemo(key){
+    current=key;
+    var d=demos[key];
+    metricsEl.innerHTML=d.metrics.map(function(m){
+      return '<div class="metric"><div class="k">'+m[0]+'</div><div class="v">'+m[1]+'</div><div class="s">'+m[2]+'</div></div>';
+    }).join('');
+    flowEl.innerHTML=d.flow.map(function(n,i){
+      return (i?'<span class="arr">→</span>':'')+'<span class="node">'+n+'</span>';
+    }).join('');
+    noteEl.textContent=d.note;
+  }
+  function runDemo(){
+    var nodes=flowEl.querySelectorAll('.node'), i=0;
+    nodes.forEach(function(n){n.classList.remove('on')});
+    clearInterval(timer);
+    timer=setInterval(function(){
+      if(i>0)nodes[i-1].classList.remove('on');
+      if(i>=nodes.length){clearInterval(timer);nodes.forEach(function(n){n.classList.add('on')});return;}
+      nodes[i].classList.add('on');i++;
+    },480);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('[data-demo]').forEach(function(t){t.classList.remove('active')});
+      tab.classList.add('active');
+      renderDemo(tab.getAttribute('data-demo'));
+      runDemo();
+    });
+  });
+  document.getElementById('runDemo').addEventListener('click',runDemo);
+  renderDemo('intake');
+
+  /* counters */
+  var counted=false;
+  function countUp(){
+    if(counted)return;counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target=+el.getAttribute('data-count'), start=null;
+      function tick(ts){
+        if(!start)start=ts;
+        var p=Math.min((ts-start)/900,1);
+        el.textContent=Math.round(target*p);
+        if(p<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* reveal on scroll */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        if(e.target.classList.contains('stats'))countUp();
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal,.stats').forEach(function(el){io.observe(el)});
+
+  /* flip cards */
+  document.querySelectorAll('.flip').forEach(function(card){
+    card.addEventListener('click',function(){card.classList.toggle('flipped')});
+  });
+
+  /* process steps */
+  document.querySelectorAll('#steps .step').forEach(function(step){
+    step.addEventListener('click',function(){
+      document.querySelectorAll('#steps .step').forEach(function(s){s.classList.remove('active')});
+      step.classList.add('active');
+    });
+  });
+
+  /* work list */
+  var projects=[
+    {cat:'business',title:'Law-Firm Client Intake',tag:'Client work',desc:'Enquiry form to structured log to instant staff alert, so prospective clients don\'t wait.',
+     body:'Built for Kindle Associates law firm. A prospective client submits an enquiry; it is structured, logged, and the right staff member is alerted immediately instead of the enquiry sitting in an inbox.',
+     meta:'Make · Tally · Google Sheets · Gmail — client work + tested prototype',
+     url:'https://github.com/v3tigo/ai-automation-portfolio/blob/main/law-firm-intake/README.md'},
+    {cat:'business',title:'WhatsApp Booking Agent',tag:'Python · n8n',desc:'Appointment booking with availability checks, reminders and no-show risk scoring.',
+     body:'A conversation state machine for booking over WhatsApp: it checks real availability, confirms the slot, sends reminders, and scores no-show risk so staff can intervene early. 35 tests, Python standard library only.',
+     meta:'Python · n8n — prototype on sample data',
+     url:'https://github.com/v3tigo/whatsapp-booking-agent'},
+    {cat:'business',title:'AI Revenue Ops Autopilot',tag:'Python · n8n',desc:'Lead intake, explainable scoring, follow-up cadence and payment chasing.',
+     body:'Leads are deduplicated and scored 0–100 with reasons a human can read, follow-ups run on a cadence, and overdue payments get chased politely. Proposal guardrails keep a person approving anything client-facing. 29 tests.',
+     meta:'Python · n8n — prototype on sample data',
+     url:'https://github.com/v3tigo/ai-revenue-ops-autopilot'},
+    {cat:'business',title:'E-commerce Ops Autopilot',tag:'Python · n8n',desc:'Order risk scoring, fulfilment exceptions, returns and abandoned-checkout recovery.',
+     body:'Shopify-style order operations: risk scoring before dispatch, warehouse allocation, fulfilment exceptions routed to a person, returns handling and abandoned-checkout recovery. 27 tests.',
+     meta:'Python · n8n — prototype on sample data',
+     url:'https://github.com/v3tigo/ecommerce-ops-autopilot'},
+    {cat:'business',title:'PDF Invoice Processor',tag:'Python',desc:'Extracts invoice fields, reconciles totals, flags duplicates and high-value approvals.',
+     body:'Reads invoice PDFs, extracts the fields, checks subtotal, tax and total actually agree, and flags duplicates or high-value items for human approval before anything is paid. Clean CSV out.',
+     meta:'Python · pytest · CI — working prototype',
+     url:'https://github.com/v3tigo/pdf-invoice-processor'},
+    {cat:'tools',title:'n8n Workflow Collection',tag:'n8n',desc:'Error alerts, support triage, receipt capture and other importable workflows.',
+     body:'A library of importable n8n workflows: error alerting so failures are never silent, support-ticket triage, receipt capture to sheets, and GitHub PR notifications.',
+     meta:'n8n — importable workflows',
+     url:'https://github.com/v3tigo/n8n-workflows'},
+    {cat:'health',title:'Clinic Patient Intake AI',tag:'Healthcare',desc:'Patient intake and red-flag triage with identifiers masked before any AI call.',
+     body:'Structured intake with deterministic red-flag escalation: urgent symptoms are flagged for immediate clinician review, identifiers are masked before any AI call, and the handoff to the clinician is structured. Decision support only.',
+     meta:'Python · pytest — test data only, clinician sign-off enforced',
+     url:'https://github.com/v3tigo/clinic-patient-intake-ai'},
+    {cat:'health',title:'Clinic Enquiry Handler',tag:'Healthcare',desc:'Validates enquiry and call records, flags red-flag symptoms, builds CRM fields.',
+     body:'Backend for a clinic enquiry voice agent: validates call records, flags red-flag symptoms for a clinician, and builds clean CRM fields from messy conversations.',
+     meta:'Python — tested on sample calls only',
+     url:'https://github.com/v3tigo/clinic-enquiry-call-handler'},
+    {cat:'health',title:'Clinical SOAP Notes AI',tag:'Healthcare',desc:'Consultation transcript to structured SOAP note and patient after-visit summary.',
+     body:'Turns a consultation transcript into a structured SOAP note plus a plain-language after-visit summary for the patient. Clinician review and sign-off are enforced before anything is final.',
+     meta:'Python · pytest — clinician sign-off enforced',
+     url:'https://github.com/v3tigo/clinical-soap-notes-ai'},
+    {cat:'health',title:'Prior-Auth Appeal AI',tag:'Healthcare',desc:'Prior-authorisation packets and denial appeal drafts with completeness checks.',
+     body:'Checks prior-auth packets for completeness, flags missing step-therapy evidence, and drafts denial appeals for clinician review — the paperwork side of care, done carefully.',
+     meta:'Python · pytest — drafts for clinician review',
+     url:'https://github.com/v3tigo/prior-auth-appeal-ai'},
+    {cat:'tools',title:'RAG Eval Pipeline',tag:'Tools',desc:'Grounded answers with strict citations and a CI quality gate.',
+     body:'A knowledge-base assistant that answers only from sources, cites them strictly, and is measured against a golden dataset in CI — so quality regressions fail the build instead of reaching users.',
+     meta:'Python · GitHub Actions — tested in CI',
+     url:'https://github.com/v3tigo/rag-eval-pipeline'},
+    {cat:'tools',title:'Inbox Triage Agent',tag:'Tools',desc:'Support inbox triage with SLA breach detection and reply drafting.',
+     body:'Classifies incoming support mail, detects SLA breaches before they happen, and drafts replies for a human to approve rather than sending anything itself.',
+     meta:'Python — prototype on sample data',
+     url:'https://github.com/v3tigo/inbox-triage-agent'},
+    {cat:'business',title:'Lead Enrichment Pipeline',tag:'Business',desc:'Lead scoring and personalised outreach drafting.',
+     body:'Enriches and scores leads, then drafts personalised outreach for human review — volume without the copy-paste feel.',
+     meta:'Python — prototype on sample data',
+     url:'https://github.com/v3tigo/lead-enrichment-pipeline'},
+    {cat:'business',title:'CRM Lead Follow-up',tag:'Business',desc:'Next-action planner for CRM leads. Dry-run safe; sends nothing.',
+     body:'Picks the next action per lead, flags duplicates and missing data, and drafts messages for review. It runs dry by design — nothing sends without a person.',
+     meta:'Python — dry-run prototype',
+     url:'https://github.com/v3tigo/crm-lead-followup'},
+    {cat:'tools',title:'Data Cleaning ETL AI',tag:'Tools',desc:'CSV and CRM normalisation, deduplication and audit trail.',
+     body:'Normalises messy CSV and CRM exports, deduplicates records, and keeps an audit trail of every change so the cleaning can be checked.',
+     meta:'Python — prototype on sample data',
+     url:'https://github.com/v3tigo/data-cleaning-etl-ai'},
+    {cat:'tools',title:'Voice Receptionist',tag:'Tools',desc:'AI receptionist prototype for enquiry handling.',
+     body:'A voice receptionist prototype that handles routine enquiries and routes anything sensitive or uncertain to a human.',
+     meta:'Python — prototype',
+     url:'https://github.com/v3tigo/voice-receptionist'},
+    {cat:'tools',title:'AI Automation Starter',tag:'Tools',desc:'Automation engine across GitHub Actions, n8n, Make and Zapier.',
+     body:'A starter engine with typed schemas, human-in-the-loop routing, signed webhooks and idempotency — the boring reliability parts, done properly from the start.',
+     meta:'Python · CI — prototype',
+     url:'https://github.com/v3tigo/ai-automation-starter'},
+    {cat:'business',title:'Full Portfolio Index',tag:'Start here',desc:'Every build in one place, with a status key and stated limits.',
+     body:'The index of all builds: what each one does, its stack, its status, and its limits. If you only open one link, open this one.',
+     meta:'Make · n8n · Zapier — living index',
+     url:'https://github.com/v3tigo/ai-automation-portfolio'}
+  ];
+  var numerals=['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii'];
+  var listEl=document.getElementById('workList');
+  function renderWork(filter){
+    var shown=projects.filter(function(p){return filter==='all'||p.cat===filter;});
+    listEl.innerHTML=shown.map(function(p,i){
+      return '<div class="work">'
+        +'<button class="work-head" type="button" aria-expanded="false">'
+        +'<span class="idx">'+numerals[i]+'.</span>'
+        +'<span><span class="title">'+p.title+'</span><span class="chev">▾</span><p class="desc">'+p.desc+'</p></span>'
+        +'<span class="tag">'+p.tag+'</span>'
+        +'</button>'
+        +'<div class="work-body"><p>'+p.body+'</p><p class="meta">'+p.meta+'</p>'
+        +'<a href="'+p.url+'">View on GitHub →</a></div>'
+        +'</div>';
+    }).join('');
+    listEl.querySelectorAll('.work-head').forEach(function(head){
+      head.addEventListener('click',function(){
+        var item=head.parentElement, open=item.classList.toggle('open');
+        head.setAttribute('aria-expanded',open?'true':'false');
+        head.querySelector('.chev').textContent=open?'▴':'▾';
+      });
+    });
+  }
+  renderWork('all');
+  document.querySelectorAll('[data-filter]').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('[data-filter]').forEach(function(t){t.classList.remove('active')});
+      tab.classList.add('active');
+      renderWork(tab.getAttribute('data-filter'));
+    });
+  });
+})();
+</script>
 </body>
 </html>
