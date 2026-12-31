@@ -3,85 +3,214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daniel Kienabere-Kalada</title>
-<meta name="description" content="Daniel Kienabere-Kalada — AI automation builder (n8n, Make, Zapier, Python), Nigeria. GitHub, Upwork, Fiverr and portfolio.">
+<title>Daniel Kienabere-Kalada — AI Automation Builder</title>
+<meta name="description" content="Daniel Kienabere-Kalada builds intake, triage, document and follow-up automations with n8n, Make, Zapier and Python. Nigeria, working remotely.">
 <style>
+  :root{
+    --paper:#f7f4ee; --ink:#191817; --soft:#5c574f; --faint:#8a8478;
+    --line:#e2dccd; --accent:#14532d; --accent-soft:#e8efe7; --card:#fffdf8;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    font-family:Georgia,"Times New Roman",serif;
-    background:#faf9f7;color:#1c1c1c;
-    padding:64px 20px 56px;line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:520px;margin:0 auto}
-  .initials{
-    width:64px;height:64px;border:1px solid #1c1c1c;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:20px;letter-spacing:2px;margin-bottom:24px;
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 0;border-bottom:1px solid var(--line);
+    font-size:13.5px;color:var(--soft);
   }
-  h1{font-size:30px;font-weight:normal;line-height:1.2}
-  .sub{color:#666;font-size:15px;margin-top:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .bio{margin-top:20px;font-size:16.5px;color:#333;max-width:470px}
-  .tools{margin-top:14px;color:#888;font-size:13.5px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.02em}
-  h2{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-    color:#999;margin:40px 0 6px;
+  header .mark{font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .available{display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .hero{padding:72px 0 56px;max-width:680px}
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px;
   }
-  a.row{
-    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-    text-decoration:none;color:#1c1c1c;
-    padding:13px 2px;border-bottom:1px solid #e4e1da;
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:normal;
+    font-size:clamp(42px,7vw,64px);line-height:1.05;letter-spacing:-.01em;
   }
-  a.row:hover{color:#000}
-  a.row:hover .t{text-decoration:underline;text-underline-offset:3px}
-  .t{font-size:17px}
-  .d{color:#888;font-size:13.5px;text-align:right;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap}
-  @media(max-width:480px){.d{display:none}}
-  footer{margin-top:48px;color:#aaa;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{margin-top:26px;font-size:18.5px;color:var(--soft);max-width:580px;line-height:1.65}
+  .lede strong{color:var(--ink);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:15px;font-weight:600;
+    padding:13px 26px;border-radius:999px;transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .btn.solid{background:var(--accent);color:#fff}
+  .btn.solid:hover{background:#0d3d20}
+  .btn.line{border:1px solid #c9c2b2;color:var(--ink)}
+  .btn.line:hover{border-color:var(--ink)}
+  .stack{margin-top:30px;font-size:13.5px;color:var(--faint);letter-spacing:.04em}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .sec-head .no{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:16px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:28px}
+  .hire{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:640px){.hire{grid-template-columns:1fr}}
+  a.hire-card{
+    display:block;text-decoration:none;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px;transition:border-color .15s ease,transform .15s ease;
+  }
+  a.hire-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .hire-card .name{font-family:Georgia,serif;font-size:20px}
+  .hire-card .what{color:var(--soft);font-size:14px;margin-top:6px;line-height:1.55}
+  .hire-card .go{color:var(--accent);font-size:13.5px;font-weight:700;margin-top:14px}
+  a.work{
+    display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;
+    text-decoration:none;color:var(--ink);padding:20px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  a.work:first-of-type{border-top:1px solid var(--line)}
+  a.work .idx{font-family:Georgia,serif;font-style:italic;color:var(--faint)}
+  a.work .title{font-family:Georgia,serif;font-size:21px;line-height:1.3}
+  a.work:hover .title{color:var(--accent)}
+  a.work .desc{color:var(--soft);font-size:14.5px;margin-top:3px;max-width:520px}
+  a.work .tag{
+    font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--accent);
+    background:var(--accent-soft);padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  @media(max-width:560px){a.work{grid-template-columns:32px 1fr}a.work .tag{display:none}}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  a.mini{
+    display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+    text-decoration:none;color:var(--ink);padding:12px 2px;border-bottom:1px solid var(--line);
+    font-size:15.5px;
+  }
+  a.mini:hover{color:var(--accent)}
+  a.mini span:last-child{color:var(--faint);font-size:14px}
+  .about{max-width:620px;color:var(--soft);font-size:16.5px;line-height:1.7}
+  .about strong{color:var(--ink);font-weight:600}
+  footer{
+    border-top:1px solid var(--line);padding:34px 0 52px;
+    display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;
+    color:var(--faint);font-size:13.5px;
+  }
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="initials">DK</div>
-  <h1>Daniel Kienabere-Kalada</h1>
-  <p class="sub">@v3tigo · Nigeria</p>
-  <p class="bio">AI automation builder. I build intake, triage, document and follow-up workflows for admin-heavy teams — including client work for Kindle Associates law firm. Final-year MBBS student.</p>
-  <p class="tools">n8n · Make · Zapier · Python · APIs</p>
 
-  <h2>Hire me</h2>
-  <a class="row" href="https://github.com/v3tigo"><span class="t">GitHub</span><span class="d">@v3tigo</span></a>
-  <a class="row" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf"><span class="t">Upwork</span><span class="d">Daniel K. · $25/hr</span></a>
-  <a class="row" href="https://www.fiverr.com/v3tigo"><span class="t">Fiverr</span><span class="d">@v3tigo</span></a>
-  <a class="row" href="mailto:danielvicky952@gmail.com"><span class="t">Email</span><span class="d">danielvicky952@gmail.com</span></a>
+  <header>
+    <span class="mark">Daniel Kienabere-Kalada</span>
+    <span class="available"><span class="dot"></span>Available for remote work · Nigeria</span>
+  </header>
 
-  <h2>Selected work</h2>
-  <a class="row" href="https://github.com/v3tigo/ai-automation-portfolio"><span class="t">AI Automation Portfolio</span><span class="d">start here</span></a>
-  <a class="row" href="https://github.com/v3tigo/ai-automation-portfolio/blob/main/law-firm-intake/README.md"><span class="t">Law-Firm Intake</span><span class="d">Kindle Associates</span></a>
-  <a class="row" href="https://github.com/v3tigo/whatsapp-booking-agent"><span class="t">WhatsApp Booking Agent</span><span class="d">appointments</span></a>
-  <a class="row" href="https://github.com/v3tigo/ai-revenue-ops-autopilot"><span class="t">AI Revenue Ops Autopilot</span><span class="d">lead follow-up</span></a>
-  <a class="row" href="https://github.com/v3tigo/ecommerce-ops-autopilot"><span class="t">E-commerce Ops Autopilot</span><span class="d">orders &amp; returns</span></a>
-  <a class="row" href="https://github.com/v3tigo/pdf-invoice-processor"><span class="t">PDF Invoice Processor</span><span class="d">documents</span></a>
-  <a class="row" href="https://github.com/v3tigo/n8n-workflows"><span class="t">n8n Workflows</span><span class="d">collection</span></a>
+  <div class="hero">
+    <p class="eyebrow">AI Automation Builder</p>
+    <h1>I automate the admin work that <em>slows teams down.</em></h1>
+    <p class="lede">Intake, triage, documents and follow-up — built with <strong>n8n, Make, Zapier and Python</strong>, tested properly, and documented honestly. Including client work for <strong>Kindle Associates</strong> law firm.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/v3tigo/ai-automation-portfolio">View my work</a>
+      <a class="btn line" href="mailto:danielvicky952@gmail.com">Email me</a>
+    </div>
+    <p class="stack">n8n &nbsp;·&nbsp; Make &nbsp;·&nbsp; Zapier &nbsp;·&nbsp; Python &nbsp;·&nbsp; Webhooks &amp; REST APIs &nbsp;·&nbsp; AI APIs</p>
+  </div>
 
-  <h2>Healthcare</h2>
-  <a class="row" href="https://github.com/v3tigo/clinic-patient-intake-ai"><span class="t">Clinic Patient Intake AI</span></a>
-  <a class="row" href="https://github.com/v3tigo/clinic-enquiry-call-handler"><span class="t">Clinic Enquiry Handler</span></a>
-  <a class="row" href="https://github.com/v3tigo/clinical-soap-notes-ai"><span class="t">Clinical SOAP Notes AI</span></a>
-  <a class="row" href="https://github.com/v3tigo/prior-auth-appeal-ai"><span class="t">Prior-Auth Appeal AI</span></a>
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>Hire me</h2></div>
+    <div class="hire">
+      <a class="hire-card" href="https://github.com/v3tigo">
+        <div class="name">GitHub</div>
+        <p class="what">Every build, with tests, docs and stated limits.</p>
+        <p class="go">@v3tigo →</p>
+      </a>
+      <a class="hire-card" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf">
+        <div class="name">Upwork</div>
+        <p class="what">Freelance automation work, scoped and priced clearly.</p>
+        <p class="go">Daniel K. · $25/hr →</p>
+      </a>
+      <a class="hire-card" href="https://www.fiverr.com/v3tigo">
+        <div class="name">Fiverr</div>
+        <p class="what">Fixed-scope gigs: intake, triage, invoice extraction.</p>
+        <p class="go">@v3tigo →</p>
+      </a>
+    </div>
+  </section>
 
-  <h2>More</h2>
-  <a class="row" href="https://github.com/v3tigo/rag-eval-pipeline"><span class="t">RAG Eval Pipeline</span></a>
-  <a class="row" href="https://github.com/v3tigo/inbox-triage-agent"><span class="t">Inbox Triage Agent</span></a>
-  <a class="row" href="https://github.com/v3tigo/lead-enrichment-pipeline"><span class="t">Lead Enrichment Pipeline</span></a>
-  <a class="row" href="https://github.com/v3tigo/crm-lead-followup"><span class="t">CRM Lead Follow-up</span></a>
-  <a class="row" href="https://github.com/v3tigo/data-cleaning-etl-ai"><span class="t">Data Cleaning ETL AI</span></a>
-  <a class="row" href="https://github.com/v3tigo/voice-receptionist"><span class="t">Voice Receptionist</span></a>
-  <a class="row" href="https://github.com/v3tigo/ai-automation-starter"><span class="t">AI Automation Starter</span></a>
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>Selected work</h2></div>
+    <a class="work" href="https://github.com/v3tigo/ai-automation-portfolio/blob/main/law-firm-intake/README.md">
+      <span class="idx">i.</span>
+      <span><span class="title">Law-Firm Client Intake</span><p class="desc">Enquiry form to structured log to instant staff alert, so prospective clients don't wait.</p></span>
+      <span class="tag">Client work</span>
+    </a>
+    <a class="work" href="https://github.com/v3tigo/whatsapp-booking-agent">
+      <span class="idx">ii.</span>
+      <span><span class="title">WhatsApp Booking Agent</span><p class="desc">Appointment booking with availability checks, reminders and no-show risk scoring.</p></span>
+      <span class="tag">Python · n8n</span>
+    </a>
+    <a class="work" href="https://github.com/v3tigo/ai-revenue-ops-autopilot">
+      <span class="idx">iii.</span>
+      <span><span class="title">AI Revenue Ops Autopilot</span><p class="desc">Lead intake, explainable scoring, follow-up cadence and payment chasing.</p></span>
+      <span class="tag">Python · n8n</span>
+    </a>
+    <a class="work" href="https://github.com/v3tigo/ecommerce-ops-autopilot">
+      <span class="idx">iv.</span>
+      <span><span class="title">E-commerce Ops Autopilot</span><p class="desc">Order risk scoring, fulfilment exceptions, returns and abandoned-checkout recovery.</p></span>
+      <span class="tag">Python · n8n</span>
+    </a>
+    <a class="work" href="https://github.com/v3tigo/pdf-invoice-processor">
+      <span class="idx">v.</span>
+      <span><span class="title">PDF Invoice Processor</span><p class="desc">Extracts invoice fields, reconciles totals, flags duplicates and high-value approvals.</p></span>
+      <span class="tag">Python</span>
+    </a>
+    <a class="work" href="https://github.com/v3tigo/n8n-workflows">
+      <span class="idx">vi.</span>
+      <span><span class="title">n8n Workflow Collection</span><p class="desc">Error alerts, support triage, receipt capture and other importable workflows.</p></span>
+      <span class="tag">n8n</span>
+    </a>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>Healthcare builds</h2></div>
+    <div class="cols">
+      <a class="mini" href="https://github.com/v3tigo/clinic-patient-intake-ai">Clinic Patient Intake AI <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/clinic-enquiry-call-handler">Clinic Enquiry Handler <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/clinical-soap-notes-ai">Clinical SOAP Notes AI <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/prior-auth-appeal-ai">Prior-Auth Appeal AI <span>→</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>More builds</h2></div>
+    <div class="cols">
+      <a class="mini" href="https://github.com/v3tigo/rag-eval-pipeline">RAG Eval Pipeline <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/inbox-triage-agent">Inbox Triage Agent <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/lead-enrichment-pipeline">Lead Enrichment Pipeline <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/crm-lead-followup">CRM Lead Follow-up <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/data-cleaning-etl-ai">Data Cleaning ETL AI <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/voice-receptionist">Voice Receptionist <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/ai-automation-starter">AI Automation Starter <span>→</span></a>
+      <a class="mini" href="https://github.com/v3tigo/ai-automation-portfolio">Full Portfolio Index <span>→</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>About</h2></div>
+    <p class="about">I'm a <strong>final-year MBBS student</strong> in Nigeria on a Renaissance (formerly Shell) scholarship, with a distinction in Paediatrics. The clinical background is my edge for healthcare operations — I know where automation helps and where a human must decide. Apart from the Kindle Associates client work, my builds are <strong>documented prototypes tested on sample data</strong>, and each repo says plainly what was run and what its limits are.</p>
+  </section>
 
   <footer>
-    Builds are documented prototypes on sample data, unless marked as client work.<br>
-    Nigeria · Remote, anywhere
+    <span>© Daniel Kienabere-Kalada · Nigeria</span>
+    <span>
+      <a href="https://github.com/v3tigo">GitHub</a> &nbsp;·&nbsp;
+      <a href="https://www.upwork.com/freelancers/~0135791f376e36ffbf">Upwork</a> &nbsp;·&nbsp;
+      <a href="https://www.fiverr.com/v3tigo">Fiverr</a> &nbsp;·&nbsp;
+      <a href="mailto:danielvicky952@gmail.com">danielvicky952@gmail.com</a>
+    </span>
   </footer>
+
 </div>
 </body>
 </html>
