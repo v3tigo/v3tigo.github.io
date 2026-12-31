@@ -7,8 +7,8 @@
 <meta name="description" content="Daniel Kienabere-Kalada builds intake, triage, document and follow-up automations with n8n, Make, Zapier and Python. Nigeria, working remotely.">
 <style>
   :root{
-    --paper:#f7f4ee; --ink:#191817; --soft:#5c574f; --faint:#8a8478;
-    --line:#e2dccd; --accent:#14532d; --accent-soft:#e8efe7; --card:#fffdf8;
+    --paper:#0c2618; --ink:#f3efe4; --soft:#c9d4c6; --faint:#93a894;
+    --line:#265236; --accent:#d9a441; --accent-soft:#1d4429; --card:#123521;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -22,7 +22,7 @@
 
   /* header */
   header{
-    position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);
+    position:sticky;top:0;z-index:20;background:rgba(12,38,24,.92);
     backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
   }
   .bar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;font-size:13.5px;color:var(--soft)}
@@ -33,7 +33,7 @@
   @media(max-width:720px){nav{display:none}}
   .available{display:flex;align-items:center;gap:8px;white-space:nowrap}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,83,45,.35)}70%{box-shadow:0 0 0 7px rgba(20,83,45,0)}100%{box-shadow:0 0 0 0 rgba(20,83,45,0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.45)}70%{box-shadow:0 0 0 7px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
 
   /* hero */
   .hero{padding:68px 0 52px}
@@ -44,10 +44,10 @@
   .lede strong{color:var(--ink);font-weight:600}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
   .btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:600;padding:13px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;background:none;font-family:inherit;transition:background .15s ease,color .15s ease,border-color .15s ease}
-  .btn.solid{background:var(--accent);color:#fff}
-  .btn.solid:hover{background:#0d3d20}
-  .btn.line{border-color:#c9c2b2;color:var(--ink)}
-  .btn.line:hover{border-color:var(--ink)}
+  .btn.solid{background:var(--accent);color:#0c2618}
+  .btn.solid:hover{background:#e8b95c}
+  .btn.line{border-color:#4a7057;color:var(--ink)}
+  .btn.line:hover{border-color:var(--accent);color:var(--accent)}
   .copied{font-size:13.5px;color:var(--accent);opacity:0;transition:opacity .2s}
   .copied.show{opacity:1}
   .stack{margin-top:30px;font-size:13.5px;color:var(--faint);letter-spacing:.04em}
@@ -78,7 +78,7 @@
   /* demo panel */
   .demo{
     margin-top:52px;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;padding:26px;box-shadow:0 18px 40px rgba(60,50,30,.06);
+    border-radius:18px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.35);
   }
   .demo-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}
   .demo-title{font-family:Georgia,serif;font-size:19px}
@@ -90,7 +90,7 @@
     background:transparent;color:var(--soft);transition:all .15s ease;
   }
   .tab:hover{border-color:var(--accent);color:var(--accent)}
-  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#0c2618}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
   @media(max-width:560px){.metrics{grid-template-columns:1fr}}
   .metric{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
@@ -111,7 +111,7 @@
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 0 44px}
   @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{border-top:2px solid var(--ink);padding-top:14px}
+  .stat{border-top:2px solid var(--accent);padding-top:14px}
   .stat .n{font-family:Georgia,serif;font-size:34px;line-height:1}
   .stat .l{color:var(--soft);font-size:13.5px;margin-top:6px}
 
@@ -146,14 +146,14 @@
     border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card);
     display:flex;flex-direction:column;
   }
-  .face.back{transform:rotateY(180deg);background:var(--accent);color:#eef4ee;border-color:var(--accent)}
+  .face.back{transform:rotateY(180deg);background:var(--accent);color:#0c2618;border-color:var(--accent)}
   .face .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  .face.back .k{color:#bcd6c2}
+  .face.back .k{color:#5c4712}
   .face h3{font-family:Georgia,serif;font-weight:normal;font-size:23px;margin:12px 0 10px;line-height:1.3}
   .face p{color:var(--soft);font-size:15px}
   .face .hint{display:block;margin-top:auto;padding-top:16px;font-size:13px;font-weight:600;color:var(--accent)}
   .face.back ol{margin:14px 0 0 18px;font-size:15px;line-height:1.9}
-  .face.back .hint{color:#bcd6c2}
+  .face.back .hint{color:#5c4712}
 
   /* work */
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -216,9 +216,34 @@
   footer{border-top:1px solid var(--line);padding:34px 0 52px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--faint);font-size:13.5px}
   footer a{color:var(--soft);text-decoration:none}
   footer a:hover{color:var(--accent)}
+
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:50}
+  .hero{position:relative}
+  .hero::before{content:"";position:absolute;inset:-40px -60px;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,70%) var(--my,20%),rgba(217,164,65,.14),transparent 65%)}
+  nav a.active{color:var(--accent)}
+  .tilt{transition:transform .25s ease,border-color .15s ease;will-change:transform}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+    background:var(--accent-soft);border:1px solid var(--line);color:var(--accent);font-size:17px;margin-bottom:14px}
+  .hire-card .name img{width:22px;height:22px;vertical-align:-4px;margin-right:9px}
+  .search{flex:1;min-width:180px;font-family:inherit;font-size:14px;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .search::placeholder{color:var(--faint)}
+  #toTop{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:18px;cursor:pointer;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;transform:translateY(8px)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:none}
+  #toTop:hover{border-color:var(--accent)}
+  .btn.solid{position:relative;overflow:hidden}
+  .btn.solid::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .5s ease}
+  .btn.solid:hover::after{left:130%}
+  ::selection{background:var(--accent);color:#0c2618}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header>
   <div class="wrap bar">
     <span class="mark">Daniel Kienabere-Kalada</span>
@@ -242,16 +267,16 @@
       <span class="copied" id="copiedMsg">Copied ✓</span>
     </div>
     <div class="chips" aria-label="Tools I use">
-      <span class="chip"><img src="https://cdn.simpleicons.org/n8n" alt="" onerror="this.remove()">n8n</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/make" alt="" onerror="this.remove()">Make</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/zapier" alt="" onerror="this.remove()">Zapier</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.remove()">Python</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/github" alt="" onerror="this.remove()">GitHub</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/telegram" alt="" onerror="this.remove()">Telegram</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/slack" alt="" onerror="this.remove()">Slack</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/googlesheets" alt="" onerror="this.remove()">Sheets</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/gmail" alt="" onerror="this.remove()">Gmail</span>
-      <span class="chip"><img src="https://cdn.simpleicons.org/whatsapp" alt="" onerror="this.remove()">WhatsApp</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/n8n/f3efe4" alt="" onerror="this.remove()">n8n</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/make/f3efe4" alt="" onerror="this.remove()">Make</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/zapier/f3efe4" alt="" onerror="this.remove()">Zapier</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/python/f3efe4" alt="" onerror="this.remove()">Python</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/github/f3efe4" alt="" onerror="this.remove()">GitHub</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/telegram/f3efe4" alt="" onerror="this.remove()">Telegram</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/slack/f3efe4" alt="" onerror="this.remove()">Slack</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/googlesheets/f3efe4" alt="" onerror="this.remove()">Sheets</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/gmail/f3efe4" alt="" onerror="this.remove()">Gmail</span>
+      <span class="chip"><img src="https://cdn.simpleicons.org/whatsapp/f3efe4" alt="" onerror="this.remove()">WhatsApp</span>
       <span class="chip">+ webhooks, REST &amp; AI APIs</span>
     </div>
 
@@ -284,12 +309,12 @@
     <div class="sec-head"><span class="no">01</span><h2>Where the time actually goes</h2></div>
     <p class="sec-sub">Most small teams don't have a software problem. They have a handoff problem — the same information typed, chased and re-checked by hand, every day.</p>
     <div class="grid3">
-      <div class="prob"><div class="k">01 / Enquiries</div><h3>Enquiries wait too long</h3><p>A form lands in an inbox and sits there until someone notices. The client has already messaged your competitor.</p></div>
-      <div class="prob"><div class="k">02 / Repetition</div><h3>The same typing, daily</h3><p>Names, numbers and details copied between forms, sheets and emails — slow, and where the errors creep in.</p></div>
-      <div class="prob"><div class="k">03 / Documents</div><h3>Paperwork eats hours</h3><p>Invoices and PDFs read by eye, totals checked by calculator, results typed into a spreadsheet.</p></div>
-      <div class="prob"><div class="k">04 / Follow-up</div><h3>Follow-up slips</h3><p>Leads, bookings and payments need chasing on a schedule. Human memory is not a schedule.</p></div>
-      <div class="prob"><div class="k">05 / Visibility</div><h3>Nobody sees the whole picture</h3><p>Work is scattered across inboxes and chats, so nobody can tell what needs attention today.</p></div>
-      <div class="prob"><div class="k">06 / The fix</div><h3>Connect the handoffs</h3><p>Map how work flows, automate the repetitive steps, and keep a human approving anything that matters.</p></div>
+      <div class="prob tilt"><div class="badge">✉</div><div class="k">01 / Enquiries</div><h3>Enquiries wait too long</h3><p>A form lands in an inbox and sits there until someone notices. The client has already messaged your competitor.</p></div>
+      <div class="prob tilt"><div class="badge">↻</div><div class="k">02 / Repetition</div><h3>The same typing, daily</h3><p>Names, numbers and details copied between forms, sheets and emails — slow, and where the errors creep in.</p></div>
+      <div class="prob tilt"><div class="badge">▤</div><div class="k">03 / Documents</div><h3>Paperwork eats hours</h3><p>Invoices and PDFs read by eye, totals checked by calculator, results typed into a spreadsheet.</p></div>
+      <div class="prob tilt"><div class="badge">◷</div><div class="k">04 / Follow-up</div><h3>Follow-up slips</h3><p>Leads, bookings and payments need chasing on a schedule. Human memory is not a schedule.</p></div>
+      <div class="prob tilt"><div class="badge">◎</div><div class="k">05 / Visibility</div><h3>Nobody sees the whole picture</h3><p>Work is scattered across inboxes and chats, so nobody can tell what needs attention today.</p></div>
+      <div class="prob tilt"><div class="badge">⚙</div><div class="k">06 / The fix</div><h3>Connect the handoffs</h3><p>Map how work flows, automate the repetitive steps, and keep a human approving anything that matters.</p></div>
     </div>
   </section>
 
@@ -299,25 +324,25 @@
     <div class="grid2">
       <div class="flip" role="button" tabindex="0" aria-label="Intake and triage, flip for steps">
         <span class="flip-inner">
-          <span class="face"><span class="k">Intake</span><h3>Intake &amp; Triage</h3><p>Forms and enquiries captured, classified, logged and alerted to the right person in seconds — not whenever someone checks the inbox.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face"><span class="badge">✉</span><span class="k">Intake</span><h3>Intake &amp; Triage</h3><p>Forms and enquiries captured, classified, logged and alerted to the right person in seconds — not whenever someone checks the inbox.</p><span class="hint">How it's built ↺</span></span>
           <span class="face back"><span class="k">Intake workflow</span><ol><li>Map the enquiry types</li><li>Build the form → log → alert flow</li><li>Add classification &amp; priority flags</li><li>Test, document, hand over</li></ol><span class="hint">Tap to flip back</span></span>
         </span>
       </div>
       <div class="flip" role="button" tabindex="0" aria-label="Booking and follow-up, flip for steps">
         <span class="flip-inner">
-          <span class="face"><span class="k">Booking</span><h3>Booking &amp; Follow-up</h3><p>Appointments booked over chat, reminders sent on time, no-shows flagged early, leads chased on a cadence.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face"><span class="badge">◷</span><span class="k">Booking</span><h3>Booking &amp; Follow-up</h3><p>Appointments booked over chat, reminders sent on time, no-shows flagged early, leads chased on a cadence.</p><span class="hint">How it's built ↺</span></span>
           <span class="face back"><span class="k">Booking workflow</span><ol><li>Model availability &amp; rules</li><li>Build the conversation flow</li><li>Add reminders &amp; risk scoring</li><li>Test edge cases, hand over</li></ol><span class="hint">Tap to flip back</span></span>
         </span>
       </div>
       <div class="flip" role="button" tabindex="0" aria-label="Document processing, flip for steps">
         <span class="flip-inner">
-          <span class="face"><span class="k">Documents</span><h3>Document Processing</h3><p>Invoices and PDFs read automatically, totals reconciled, duplicates and high-value items flagged for review.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face"><span class="badge">▤</span><span class="k">Documents</span><h3>Document Processing</h3><p>Invoices and PDFs read automatically, totals reconciled, duplicates and high-value items flagged for review.</p><span class="hint">How it's built ↺</span></span>
           <span class="face back"><span class="k">Document workflow</span><ol><li>Audit the document formats</li><li>Extract fields with checks</li><li>Reconcile maths, flag anomalies</li><li>Export clean, hand over</li></ol><span class="hint">Tap to flip back</span></span>
         </span>
       </div>
       <div class="flip" role="button" tabindex="0" aria-label="Operations automation, flip for steps">
         <span class="flip-inner">
-          <span class="face"><span class="k">Operations</span><h3>Ops Automation</h3><p>Lead scoring, order risk, inbox triage and reporting — the background work that keeps an operation honest.</p><span class="hint">How it's built ↺</span></span>
+          <span class="face"><span class="badge">⚙</span><span class="k">Operations</span><h3>Ops Automation</h3><p>Lead scoring, order risk, inbox triage and reporting — the background work that keeps an operation honest.</p><span class="hint">How it's built ↺</span></span>
           <span class="face back"><span class="k">Ops workflow</span><ol><li>Find the repetitive chore</li><li>Write rules a human can read</li><li>Add guardrails &amp; alerts</li><li>Monitor, document, hand over</li></ol><span class="hint">Tap to flip back</span></span>
         </span>
       </div>
@@ -332,6 +357,7 @@
       <button class="tab" data-filter="business" type="button">Business</button>
       <button class="tab" data-filter="health" type="button">Healthcare</button>
       <button class="tab" data-filter="tools" type="button">Tools</button>
+      <input class="search" id="workSearch" type="search" placeholder="Search builds… e.g. clinic, invoice, lead" aria-label="Search builds">
     </div>
     <div id="workList"></div>
   </section>
@@ -352,32 +378,32 @@
     <div class="sec-head"><span class="no">05</span><h2>Tools I use</h2></div>
     <p class="sec-sub">Zapier, Make, n8n, Python — and everything around them that a real workflow needs.</p>
     <div class="tools">
-      <div class="tool"><h3>Automation</h3><ul>
-        <li><img src="https://cdn.simpleicons.org/zapier" alt="" onerror="this.remove()">Zapier</li>
-        <li><img src="https://cdn.simpleicons.org/make" alt="" onerror="this.remove()">Make</li>
-        <li><img src="https://cdn.simpleicons.org/n8n" alt="" onerror="this.remove()">n8n</li>
+      <div class="tool tilt"><h3>Automation</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/zapier/f3efe4" alt="" onerror="this.remove()">Zapier</li>
+        <li><img src="https://cdn.simpleicons.org/make/f3efe4" alt="" onerror="this.remove()">Make</li>
+        <li><img src="https://cdn.simpleicons.org/n8n/f3efe4" alt="" onerror="this.remove()">n8n</li>
         <li><span class="noicon">⇄</span>Webhooks &amp; REST APIs</li>
-        <li><img src="https://cdn.simpleicons.org/telegram" alt="" onerror="this.remove()">Telegram Bot API</li>
+        <li><img src="https://cdn.simpleicons.org/telegram/f3efe4" alt="" onerror="this.remove()">Telegram Bot API</li>
       </ul></div>
-      <div class="tool"><h3>Code &amp; testing</h3><ul>
-        <li><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.remove()">Python</li>
-        <li><img src="https://cdn.simpleicons.org/pytest" alt="" onerror="this.remove()">pytest</li>
-        <li><img src="https://cdn.simpleicons.org/githubactions" alt="" onerror="this.remove()">GitHub Actions CI</li>
-        <li><img src="https://cdn.simpleicons.org/github" alt="" onerror="this.remove()">GitHub</li>
+      <div class="tool tilt"><h3>Code &amp; testing</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/python/f3efe4" alt="" onerror="this.remove()">Python</li>
+        <li><img src="https://cdn.simpleicons.org/pytest/f3efe4" alt="" onerror="this.remove()">pytest</li>
+        <li><img src="https://cdn.simpleicons.org/githubactions/f3efe4" alt="" onerror="this.remove()">GitHub Actions CI</li>
+        <li><img src="https://cdn.simpleicons.org/github/f3efe4" alt="" onerror="this.remove()">GitHub</li>
         <li><span class="noicon">{ }</span>JSON</li>
       </ul></div>
-      <div class="tool"><h3>AI</h3><ul>
-        <li><img src="https://cdn.simpleicons.org/openai" alt="" onerror="this.remove()">OpenAI</li>
-        <li><img src="https://cdn.simpleicons.org/googlegemini" alt="" onerror="this.remove()">Gemini</li>
-        <li><img src="https://cdn.simpleicons.org/cloudflare" alt="" onerror="this.remove()">Cloudflare Workers AI</li>
+      <div class="tool tilt"><h3>AI</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/openai/f3efe4" alt="" onerror="this.remove()">OpenAI</li>
+        <li><img src="https://cdn.simpleicons.org/googlegemini/f3efe4" alt="" onerror="this.remove()">Gemini</li>
+        <li><img src="https://cdn.simpleicons.org/cloudflare/f3efe4" alt="" onerror="this.remove()">Cloudflare Workers AI</li>
         <li><span class="noicon">✓</span>Human-review gates</li>
       </ul></div>
-      <div class="tool"><h3>Business apps</h3><ul>
-        <li><img src="https://cdn.simpleicons.org/googlesheets" alt="" onerror="this.remove()">Google Sheets</li>
-        <li><img src="https://cdn.simpleicons.org/gmail" alt="" onerror="this.remove()">Gmail</li>
-        <li><img src="https://cdn.simpleicons.org/slack" alt="" onerror="this.remove()">Slack</li>
-        <li><img src="https://cdn.simpleicons.org/whatsapp" alt="" onerror="this.remove()">WhatsApp</li>
-        <li><img src="https://cdn.simpleicons.org/shopify" alt="" onerror="this.remove()">Shopify</li>
+      <div class="tool tilt"><h3>Business apps</h3><ul>
+        <li><img src="https://cdn.simpleicons.org/googlesheets/f3efe4" alt="" onerror="this.remove()">Google Sheets</li>
+        <li><img src="https://cdn.simpleicons.org/gmail/f3efe4" alt="" onerror="this.remove()">Gmail</li>
+        <li><img src="https://cdn.simpleicons.org/slack/f3efe4" alt="" onerror="this.remove()">Slack</li>
+        <li><img src="https://cdn.simpleicons.org/whatsapp/f3efe4" alt="" onerror="this.remove()">WhatsApp</li>
+        <li><img src="https://cdn.simpleicons.org/shopify/f3efe4" alt="" onerror="this.remove()">Shopify</li>
         <li><span class="noicon">▦</span>Tally forms</li>
       </ul></div>
     </div>
@@ -386,9 +412,9 @@
   <section id="hire" class="reveal">
     <div class="sec-head"><span class="no">06</span><h2>Hire me</h2></div>
     <div class="hire">
-      <a class="hire-card" href="https://github.com/v3tigo"><div class="name">GitHub</div><p class="what">Every build, with tests, docs and stated limits.</p><p class="go">@v3tigo →</p></a>
-      <a class="hire-card" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf"><div class="name">Upwork</div><p class="what">Freelance automation work, scoped and priced clearly.</p><p class="go">Daniel K. · $25/hr →</p></a>
-      <a class="hire-card" href="https://www.fiverr.com/v3tigo"><div class="name">Fiverr</div><p class="what">Fixed-scope gigs: intake, triage, invoice extraction.</p><p class="go">@v3tigo →</p></a>
+      <a class="hire-card tilt" href="https://github.com/v3tigo"><div class="name"><img src="https://cdn.simpleicons.org/github/f3efe4" alt="" onerror="this.remove()">GitHub</div><p class="what">Every build, with tests, docs and stated limits.</p><p class="go">@v3tigo →</p></a>
+      <a class="hire-card tilt" href="https://www.upwork.com/freelancers/~0135791f376e36ffbf"><div class="name"><img src="https://cdn.simpleicons.org/upwork/f3efe4" alt="" onerror="this.remove()">Upwork</div><p class="what">Freelance automation work, scoped and priced clearly.</p><p class="go">Daniel K. · $25/hr →</p></a>
+      <a class="hire-card tilt" href="https://www.fiverr.com/v3tigo"><div class="name"><img src="https://cdn.simpleicons.org/fiverr/f3efe4" alt="" onerror="this.remove()">Fiverr</div><p class="what">Fixed-scope gigs: intake, triage, invoice extraction.</p><p class="go">@v3tigo →</p></a>
     </div>
   </section>
 
@@ -427,6 +453,7 @@
 
 </div>
 
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
 <script>
 (function(){
   "use strict";
@@ -439,7 +466,7 @@
   var track=document.getElementById('marqueeTrack');
   if(track){
     var html=tools.map(function(t){
-      return '<span><img src="https://cdn.simpleicons.org/'+t[0]+'" alt="" onerror="this.remove()">'+t[1]+'</span>';
+      return '<span><img src="https://cdn.simpleicons.org/'+t[0]+'/f3efe4" alt="" onerror="this.remove()">'+t[1]+'</span>';
     }).join('');
     track.innerHTML=html+html;
   }
@@ -626,8 +653,15 @@
   ];
   var numerals=['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii'];
   var listEl=document.getElementById('workList');
+  var activeFilter='all', query='';
   function renderWork(filter){
-    var shown=projects.filter(function(p){return filter==='all'||p.cat===filter;});
+    activeFilter=filter;
+    var shown=projects.filter(function(p){
+      var catOk=filter==='all'||p.cat===filter;
+      var qOk=!query||(p.title+' '+p.desc+' '+p.body+' '+p.meta).toLowerCase().indexOf(query)>-1;
+      return catOk&&qOk;
+    });
+    if(!shown.length){listEl.innerHTML='<p style="color:var(--soft);padding:22px 4px">Nothing matches that search — try “clinic”, “invoice” or “lead”.</p>';return;}
     listEl.innerHTML=shown.map(function(p,i){
       return '<div class="work">'
         +'<button class="work-head" type="button" aria-expanded="false">'
@@ -648,6 +682,8 @@
     });
   }
   renderWork('all');
+  var searchEl=document.getElementById('workSearch');
+  if(searchEl){searchEl.addEventListener('input',function(){query=searchEl.value.trim().toLowerCase();renderWork(activeFilter);});}
   document.querySelectorAll('[data-filter]').forEach(function(tab){
     tab.addEventListener('click',function(){
       document.querySelectorAll('[data-filter]').forEach(function(t){t.classList.remove('active')});
@@ -655,6 +691,61 @@
       renderWork(tab.getAttribute('data-filter'));
     });
   });
+
+  /* scroll progress + back to top */
+  var prog=document.getElementById('progress'), toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    toTop.classList.toggle('show',h.scrollTop>700);
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* hero spotlight follows cursor */
+  var hero=document.querySelector('.hero');
+  if(hero&&window.matchMedia('(pointer:fine)').matches){
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  }
+
+  /* gentle tilt on cards */
+  if(window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('mousemove',function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(700px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-2px)';
+      });
+      card.addEventListener('mouseleave',function(){card.style.transform='';});
+    });
+  }
+
+  /* nav highlighting */
+  var navLinks=document.querySelectorAll('nav a');
+  var secIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  ['work','services','process','about','hire'].forEach(function(id){
+    var el=document.getElementById(id); if(el)secIO.observe(el);
+  });
+
+  /* demo auto-runs when it scrolls into view */
+  var demoEl=document.querySelector('.demo'), demoRan=false;
+  if(demoEl){
+    var demoIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting&&!demoRan){demoRan=true;runDemo();demoIO.disconnect();}
+      });
+    },{threshold:.35});
+    demoIO.observe(demoEl);
+  }
 })();
 </script>
 </body>
